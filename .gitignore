@@ -1,0 +1,54 @@
+# Build results
+bin/
+obj/
+
+# Rider / VS Code / VS
+.vs/
+.vscode/
+.idea/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Core
+appsettings.Development.json
+
+# Test results
+TestResults/
+
+# Dotnet tools
+.dotnet/
+
+# EF Core migrations snapshot backup
+*Migrations/*.Designer.cs
+
+# Docker
+docker-compose.override.yml
+
+# Publish
+publish/
+
+# Temporary files
+*.tmp
+*.temp

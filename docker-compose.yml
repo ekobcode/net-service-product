@@ -1,0 +1,18 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: net_msr_product
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Postgres: Host=db-postgres-17;Port=5432;Database=msr_net_product;Username=postgres;Password=password123#
+    ports:
+      - "8080:8080"
+    networks:
+      - local_network
+
+networks:
+  local_network:
+     external: true
+
