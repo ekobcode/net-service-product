@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging.Abstractions;
 using ProductService.Application.Interfaces;
 using ProductService.Application.Services;
 using ProductService.Domain.Entities;
@@ -18,7 +19,7 @@ public class ProductServiceTests
         {
             Products = expectedProducts
         };
-        var service = new ProductService.Application.Services.ProductService(repository);
+        var service = new ProductService.Application.Services.ProductService(repository, NullLogger<ProductService.Application.Services.ProductService>.Instance);
 
         var result = await service.GetProducts();
 
@@ -41,7 +42,7 @@ public class ProductServiceTests
         {
             ProductById = expectedProduct
         };
-        var service = new ProductService.Application.Services.ProductService(repository);
+        var service = new ProductService.Application.Services.ProductService(repository, NullLogger<ProductService.Application.Services.ProductService>.Instance);
 
         var result = await service.GetProduct(productId);
 
@@ -59,7 +60,7 @@ public class ProductServiceTests
             Stock = 4
         };
         var repository = new FakeProductRepository();
-        var service = new ProductService.Application.Services.ProductService(repository);
+        var service = new ProductService.Application.Services.ProductService(repository, NullLogger<ProductService.Application.Services.ProductService>.Instance);
 
         await service.CreateProduct(product);
 
@@ -80,7 +81,7 @@ public class ProductServiceTests
             Stock = 1
         };
         var repository = new FakeProductRepository();
-        var service = new ProductService.Application.Services.ProductService(repository);
+        var service = new ProductService.Application.Services.ProductService(repository, NullLogger<ProductService.Application.Services.ProductService>.Instance);
 
         await service.UpdateProduct(product);
 
@@ -92,7 +93,7 @@ public class ProductServiceTests
     {
         var productId = Guid.NewGuid();
         var repository = new FakeProductRepository();
-        var service = new ProductService.Application.Services.ProductService(repository);
+        var service = new ProductService.Application.Services.ProductService(repository, NullLogger<ProductService.Application.Services.ProductService>.Instance);
 
         await service.DeleteProduct(productId);
 

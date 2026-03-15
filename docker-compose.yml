@@ -7,6 +7,11 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__Postgres: Host=db-postgres-17;Port=5432;Database=msr_net_product;Username=postgres;Password=password123#
+      ElasticApm__ServerUrl: "http://192.168.56.34:8200"
+      ElasticApm__ServiceName: product-service-api
+      ElasticApm__Environment: docker
+      ElasticApm__TransactionSampleRate: 1.0
+      Serilog__WriteTo__1__Args__nodes__0: "http://192.168.56.31:9200"
     ports:
       - "8080:8080"
     networks:
@@ -15,4 +20,3 @@ services:
 networks:
   local_network:
      external: true
-

@@ -63,6 +63,9 @@ Request flow:
 - CRUD product
 - Health check endpoint
 - Docker support
+- Structured logging with Serilog
+- Elasticsearch log shipping
+- Elastic APM tracing
 - Unit tests for the application layer
 
 ## API Endpoints
@@ -139,9 +142,60 @@ docker compose up --build
 
 Notes:
 
-- The current `docker-compose.yml` only runs the API service.
-- The API uses a PostgreSQL instance that is assumed to already exist on the external Docker network `local_network`.
+- `docker-compose.yml` only runs the API service.
+- The API still uses a PostgreSQL instance that is assumed to already exist on the external Docker network `local_network`.
 - The container connection string is provided through the `ConnectionStrings__Postgres` environment variable in `docker-compose.yml`.
+- The Elasticsearch sink target is provided through `Serilog__WriteTo__1__Args__nodes__0`.
+- The Elastic APM Server endpoint is provided through `ElasticApm__ServerUrl`.
+
+## Logging
+
+The API uses Serilog for structured logging.
+
+- Request logs are written through `UseSerilogRequestLogging()`.
+- Application and repository logs are written through injected `ILogger<T>`.
+- Logs are sent to both the console and Elasticsearch.
+- API request duration is emitted in the request log event.
+- Database execution duration is emitted in repository log events.
+
+Default Elasticsearch endpoint:
+
+```text
+http://localhost:9200
+```
+
+Important log fields:
+
+- `TransactionId`
+- `Operation`
+- `Layer`
+- `TraceId`
+- `SpanId`
+- `ApiResponseTimeMs`
+- `DurationMs`
+- `DbSystem`
+- `DbOperation`
+- `Table`
+
+## Elastic APM
+
+The API is instrumented with the Elastic APM .NET agent.
+
+- APM Server default endpoint: `http://localhost:8200`
+- Service name: `product-service-api`
+- Main configuration key: `ElasticApm`
+
+Docker environment variables:
+
+- `ELASTICSEARCH_URL`
+- `ELASTIC_APM_SERVER_URL`
+
+Request correlation:
+
+- Response header: `X-Transaction-Id`
+- Log field: `TransactionId`
+- If `X-Transaction-Id` is provided by the client, the API reuses it.
+- If it is not provided, the API generates a random 7-digit value per request.
 
 ## Running Tests
 
